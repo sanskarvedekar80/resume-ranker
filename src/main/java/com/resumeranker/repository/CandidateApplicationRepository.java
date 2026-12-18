@@ -22,6 +22,8 @@ public interface CandidateApplicationRepository
             Long jobId,
             CandidateStatus status
     );
+    
+    List<CandidateApplication> findByResumeIdIn(List<Long> resumeIds);
 
     @Modifying
     @Transactional

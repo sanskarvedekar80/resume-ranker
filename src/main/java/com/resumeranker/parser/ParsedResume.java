@@ -1,3 +1,4 @@
+
 package com.resumeranker.parser;
 
 import java.util.List;
@@ -9,11 +10,13 @@ public class ParsedResume {
     private String phone;
 
     private List<String> skills;
+    private List<String> tools;
     private List<String> certifications;
+
+    // Temporary compatibility field during migration
     private List<String> keywords;
 
     private String education;
-
     private String experience;
 
     public ParsedResume() {
@@ -51,6 +54,14 @@ public class ParsedResume {
         this.skills = skills;
     }
 
+    public List<String> getTools() {
+        return tools;
+    }
+
+    public void setTools(List<String> tools) {
+        this.tools = tools;
+    }
+
     public String getEducation() {
         return education;
     }
@@ -66,7 +77,7 @@ public class ParsedResume {
     public void setExperience(String experience) {
         this.experience = experience;
     }
-    
+
     public List<String> getCertifications() {
         return certifications;
     }
@@ -75,6 +86,7 @@ public class ParsedResume {
         this.certifications = certifications;
     }
 
+    // Temporary compatibility methods
     public List<String> getKeywords() {
         return keywords;
     }

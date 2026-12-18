@@ -1,3 +1,4 @@
+
 package com.resumeranker.entity;
 
 public class MatchResult {
@@ -7,9 +8,10 @@ public class MatchResult {
     private String candidateName;
 
     private double skillScore;
+    private double toolScore;
     private double educationScore;
     private double experienceScore;
-    private double keywordScore;
+
     private double overallScore;
 
     public MatchResult() {
@@ -47,6 +49,14 @@ public class MatchResult {
         this.skillScore = skillScore;
     }
 
+    public double getToolScore() {
+        return toolScore;
+    }
+
+    public void setToolScore(double toolScore) {
+        this.toolScore = toolScore;
+    }
+
     public double getEducationScore() {
         return educationScore;
     }
@@ -61,14 +71,6 @@ public class MatchResult {
 
     public void setExperienceScore(double experienceScore) {
         this.experienceScore = experienceScore;
-    }
-
-    public double getKeywordScore() {
-        return keywordScore;
-    }
-
-    public void setKeywordScore(double keywordScore) {
-        this.keywordScore = keywordScore;
     }
 
     public double getOverallScore() {

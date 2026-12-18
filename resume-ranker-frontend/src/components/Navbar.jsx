@@ -598,7 +598,11 @@ const closeNotifications = () => {
           </div>
 
 
-          <div className="user-profile">
+          <div
+              className="user-profile"
+              onClick={() => navigate("/profile")}
+              style={{ cursor: "pointer" }}
+            >
 
             <div className="user-avatar">
 

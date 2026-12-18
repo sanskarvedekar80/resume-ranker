@@ -96,5 +96,21 @@ public class AuthController {
                     .body(e.getMessage());
         }
     }
+    
+    @GetMapping("/profile")
+    public ResponseEntity<?> getProfile(
+            @RequestParam String email
+    ) {
+        try {
+            User user = authService.getProfile(email);
+
+            return ResponseEntity.ok(user);
+
+        } catch (Exception e) {
+            return ResponseEntity
+                    .badRequest()
+                    .body(e.getMessage());
+        }
+    }
 
 }

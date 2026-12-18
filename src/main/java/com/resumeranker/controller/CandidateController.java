@@ -11,6 +11,14 @@ import com.resumeranker.repository.ResumeProfileRepository;
 import org.springframework.web.bind.annotation.*;
 import com.resumeranker.service.NotificationService;
 
+import com.resumeranker.entity.CandidateApplication;
+import com.resumeranker.entity.CandidateStatus;
+import com.resumeranker.service.JobService;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import java.util.List;
 
 @RestController
@@ -26,33 +34,24 @@ public class CandidateController {
 
     private final CandidateApplicationRepository
             applicationRepository;
+    private final JobService jobService;
 
 
     public CandidateController(
-
             CandidateRepository candidateRepository,
-            
             NotificationService notificationService,
-
             ResumeRepository resumeRepository,
-
             CandidateApplicationRepository applicationRepository,
-
-            ResumeProfileRepository resumeProfileRepository
-
+            ResumeProfileRepository resumeProfileRepository,
+            JobService jobService
     ) {
-
         this.candidateRepository = candidateRepository;
-
         this.resumeRepository = resumeRepository;
-
         this.applicationRepository = applicationRepository;
-
         this.resumeProfileRepository = resumeProfileRepository;
-        
         this.notificationService = notificationService;
+        this.jobService = jobService;
     }
-
     // ==============================
     // GET ALL CANDIDATES
     // ==============================
@@ -195,4 +194,65 @@ public class CandidateController {
 
         System.out.println(">>> CANDIDATE NOTIFICATION CREATED");
     }
+    
+ // ========================================
+ // CANDIDATE DASHBOARD STATISTICS
+ // ========================================
+
+ @GetMapping("/dashboard")
+ public Map<String, Object> getDashboardStats(
+         @RequestParam String email
+ ) {
+
+     // Find candidate using registered email
+     Candidate candidate = candidateRepository
+             .findByEmail(email)
+             .orElseThrow(() ->
+                     new RuntimeException("Candidate not found")
+             );
+
+     // Get all candidate resumes
+     List<Resume> resumes =
+             resumeRepository.findByCandidateIdOrderByVersionDesc(
+                     candidate.getId()
+             );
+
+     // Collect resume IDs
+     List<Long> resumeIds = new ArrayList<>();
+
+     for (Resume resume : resumes) {
+         resumeIds.add(resume.getId());
+     }
+
+     // Get applications linked to candidate resumes
+     List<CandidateApplication> applications =
+             resumeIds.isEmpty()
+                     ? new ArrayList<>()
+                     : applicationRepository.findByResumeIdIn(resumeIds);
+
+     // Count shortlisted applications
+     long shortlistedCount = applications.stream()
+             .filter(application ->
+                     application.getStatus() == CandidateStatus.SHORTLISTED
+             )
+             .count();
+
+     // Latest resume status
+     String resumeStatus = resumes.isEmpty()
+             ? "NOT_UPLOADED"
+             : resumes.get(0).getStatus().name();
+
+     // Prepare response
+     Map<String, Object> response = new LinkedHashMap<>();
+
+     response.put("candidateId", candidate.getId());
+     response.put("candidateName", candidate.getFullName());
+     response.put("availableJobs", jobService.getAllJobs().size());
+     response.put("totalApplications", applications.size());
+     response.put("shortlistedApplications", shortlistedCount);
+     response.put("resumeCount", resumes.size());
+     response.put("resumeStatus", resumeStatus);
+
+     return response;
+ }
 }

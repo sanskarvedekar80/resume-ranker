@@ -1,3 +1,4 @@
+
 package com.resumeranker.entity;
 
 import jakarta.persistence.*;
@@ -18,6 +19,9 @@ public class ResumeProfile {
     private String skills;
 
     @Column(columnDefinition = "LONGTEXT")
+    private String tools;
+
+    @Column(columnDefinition = "LONGTEXT")
     private String education;
 
     @Column(columnDefinition = "LONGTEXT")
@@ -26,9 +30,10 @@ public class ResumeProfile {
     @Column(columnDefinition = "LONGTEXT")
     private String certifications;
 
+    // Temporary: retained during migration
     @Column(columnDefinition = "LONGTEXT")
     private String keywords;
-    
+
     @Column
     private String name;
 
@@ -41,7 +46,9 @@ public class ResumeProfile {
     public ResumeProfile() {
     }
 
-    public ResumeProfile(Resume resume,
+    // Existing constructor retained for compatibility
+    public ResumeProfile(
+            Resume resume,
             String name,
             String email,
             String phone,
@@ -49,18 +56,18 @@ public class ResumeProfile {
             String education,
             String experience,
             String certifications,
-            String keywords) {
-			
-			this.resume = resume;
-			this.name = name;
-			this.email = email;
-			this.phone = phone;
-			this.skills = skills;
-			this.education = education;
-			this.experience = experience;
-			this.certifications = certifications;
-			this.keywords = keywords;
-			}
+            String keywords
+    ) {
+        this.resume = resume;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.skills = skills;
+        this.education = education;
+        this.experience = experience;
+        this.certifications = certifications;
+        this.keywords = keywords;
+    }
 
     public Long getId() {
         return id;
@@ -80,6 +87,14 @@ public class ResumeProfile {
 
     public void setSkills(String skills) {
         this.skills = skills;
+    }
+
+    public String getTools() {
+        return tools;
+    }
+
+    public void setTools(String tools) {
+        this.tools = tools;
     }
 
     public String getEducation() {
@@ -106,6 +121,7 @@ public class ResumeProfile {
         this.certifications = certifications;
     }
 
+    // Temporary: retained during migration
     public String getKeywords() {
         return keywords;
     }
@@ -114,28 +130,27 @@ public class ResumeProfile {
         this.keywords = keywords;
     }
 
-	public String getName() {
-		return name;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public String getEmail() {
-		return email;
-	}
+    public String getEmail() {
+        return email;
+    }
 
-	public void setEmail(String email) {
-		this.email = email;
-	}
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-	public String getPhone() {
-		return phone;
-	}
+    public String getPhone() {
+        return phone;
+    }
 
-	public void setPhone(String phone) {
-		this.phone = phone;
-	}
-    
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
 }

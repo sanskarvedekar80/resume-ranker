@@ -1,3 +1,4 @@
+
 package com.resumeranker.parser;
 
 import org.springframework.stereotype.Component;
@@ -10,96 +11,125 @@ import java.util.regex.Pattern;
 
 @Component
 public class ResumeParser {
-	
-	private final ResumeTextPreprocessor preprocessor;
 
-	public ResumeParser(ResumeTextPreprocessor preprocessor) {
-	    this.preprocessor = preprocessor;
-	}
+    private final ResumeTextPreprocessor preprocessor;
 
-	public ParsedResume parse(String text) {
+    public ResumeParser(ResumeTextPreprocessor preprocessor) {
+        this.preprocessor = preprocessor;
+    }
 
-	    text = preprocessor.preprocess(text);
+    public ParsedResume parse(String text) {
 
-	    ParsedResume result = new ParsedResume();
+        text = preprocessor.preprocess(text);
 
-	    result.setName(extractName(text));
-	    result.setEmail(extractEmail(text));
-	    result.setPhone(extractPhone(text));
-	    result.setSkills(extractSkills(text));
-	    result.setEducation(extractSection(text, "Education"));
-	    result.setExperience(extractSection(text, "Experience"));
-	    result.setCertifications(
-	            extractListSection(text, "Certifications")
-	    );
-	    result.setKeywords(extractKeywords(text));
+        ParsedResume result = new ParsedResume();
 
-	    return result;
-	}
-	
-	private List<String> extractListSection(
-	        String text,
-	        String sectionName) {
+        result.setName(extractName(text));
+        result.setEmail(extractEmail(text));
+        result.setPhone(extractPhone(text));
 
-	    String section = extractSection(text, sectionName);
+        result.setSkills(extractSkills(text));
+        result.setTools(extractTools(text));
 
-	    if (section == null || section.isBlank()) {
-	        return new ArrayList<>();
-	    }
+        result.setEducation(extractSection(text, "Education"));
+        result.setExperience(extractSection(text, "Experience"));
 
-	    return Arrays.stream(section.split(","))
-	            .map(String::trim)
-	            .filter(value -> !value.isEmpty())
-	            .toList();
-	}
-	
-	private List<String> extractKeywords(String text) {
+        result.setCertifications(
+                extractListSection(text, "Certifications")
+        );
 
-	    List<String> knownKeywords = Arrays.asList(
-	            "Java",
-	            "Python",
-	            "C++",
-	            "C",
-	            "Spring",
-	            "Spring Boot",
-	            "React",
-	            "Angular",
-	            "JavaScript",
-	            "TypeScript",
-	            "MySQL",
-	            "PostgreSQL",
-	            "MongoDB",
-	            "AWS",
-	            "Azure",
-	            "Docker",
-	            "Kubernetes",
-	            "Git",
-	            "REST API",
-	            "Microservices",
-	            "HTML",
-	            "CSS"
-	    );
+        return result;
+    }
 
-	    List<String> foundKeywords = new ArrayList<>();
+    // Extract certifications
+    private List<String> extractListSection(
+            String text,
+            String sectionName
+    ) {
 
-	    for (String keyword : knownKeywords) {
+        String section = extractSection(text, sectionName);
 
-	        Pattern pattern = Pattern.compile(
-	                "\\b" + Pattern.quote(keyword) + "\\b",
-	                Pattern.CASE_INSENSITIVE
-	        );
+        if (section == null || section.isBlank()) {
+            return new ArrayList<>();
+        }
 
-	        Matcher matcher = pattern.matcher(text);
+        return Arrays.stream(section.split(","))
+                .map(String::trim)
+                .filter(value -> !value.isEmpty())
+                .distinct()
+                .toList();
+    }
 
-	        if (matcher.find()) {
-	            foundKeywords.add(keyword);
-	        }
-	    }
 
-	    return foundKeywords;
-	}
-    
+ // Extract tools and platforms
+ private List<String> extractTools(String text) {
 
+     List<String> knownTools = Arrays.asList(
+             "Git",
+             "GitHub",
+             "GitLab",
+             "Docker",
+             "Kubernetes",
+             "Postman",
+             "Jenkins",
+             "Maven",
+             "Gradle",
+             "IntelliJ IDEA",
+             "Eclipse",
+             "Visual Studio Code",
+             "VS Code",
+             "MySQL",
+             "PostgreSQL",
+             "MongoDB",
+             "Oracle",
+             "AWS",
+             "Microsoft Azure",
+             "Azure",
+             "Google Cloud",
+             "GCP",
+             "Linux",
+             "Jira",
+             "Figma"
+     );
+
+     List<String> foundTools = new ArrayList<>();
+
+     for (String tool : knownTools) {
+
+         Pattern pattern = Pattern.compile(
+                 "(?<![a-zA-Z0-9])"
+                         + Pattern.quote(tool)
+                         + "(?![a-zA-Z0-9])",
+                 Pattern.CASE_INSENSITIVE
+         );
+
+         Matcher matcher = pattern.matcher(text);
+
+         if (matcher.find() && !containsIgnoreCase(foundTools, tool)) {
+             foundTools.add(tool);
+         }
+     }
+
+     return foundTools;
+ }
+
+
+    // Prevent duplicate tools
+    private boolean containsIgnoreCase(
+            List<String> values,
+            String search
+    ) {
+
+        for (String value : values) {
+            if (value.equalsIgnoreCase(search)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Extract first non-empty line as name
     private String extractName(String text) {
 
         String[] lines = text.split("\\r?\\n");
@@ -116,6 +146,7 @@ public class ResumeParser {
         return null;
     }
 
+    // Extract email
     private String extractEmail(String text) {
 
         Pattern pattern = Pattern.compile(
@@ -131,6 +162,7 @@ public class ResumeParser {
         return null;
     }
 
+    // Extract Indian mobile number
     private String extractPhone(String text) {
 
         Pattern pattern = Pattern.compile(
@@ -146,52 +178,120 @@ public class ResumeParser {
         return null;
     }
 
+
+ // Extract technical skills from the Technical Skills or Skills section
     private List<String> extractSkills(String text) {
 
-        String section = extractSection(text, "Skills");
+        String section = extractSection(text, "TECHNICAL SKILLS");
 
+        if (section == null || section.isBlank()) {
+            section = extractSection(text, "Skills");
+        }
+
+   
         if (section == null || section.isBlank()) {
             return new ArrayList<>();
         }
 
-        return Arrays.stream(section.split(","))
+        List<String> excludedTools = Arrays.asList(
+                "Git", "GitHub", "GitLab",
+                "Docker", "Kubernetes",
+                "Postman", "Jenkins",
+                "Maven", "Gradle",
+                "IntelliJ IDEA", "Eclipse",
+                "Visual Studio Code", "VS Code",
+                "MySQL", "PostgreSQL", "MongoDB",
+                "Oracle", "AWS", "Microsoft Azure",
+                "Azure", "Google Cloud", "GCP",
+                "Linux", "Jira", "Figma"
+        );
+
+        List<String> skills = Arrays.stream(section.split("[,\\n\\r]+"))
                 .map(String::trim)
                 .filter(skill -> !skill.isEmpty())
+                .filter(skill -> !containsIgnoreCase(excludedTools, skill))
+                .distinct()
                 .toList();
+
+        return skills;
     }
 
-    private String extractSection(String text, String sectionName) {
 
-        String[] lines = text.split("\\r?\\n");
+ // Extract a named resume section
+ private String extractSection(String text, String sectionName) {
 
-        StringBuilder sectionContent = new StringBuilder();
+     String[] lines = text.split("\\r?\\n");
 
-        boolean insideSection = false;
+     StringBuilder sectionContent = new StringBuilder();
 
-        for (String line : lines) {
+     boolean insideSection = false;
 
-            line = line.trim();
+     for (String line : lines) {
 
-            if (line.equalsIgnoreCase(sectionName + ":")) {
-                insideSection = true;
-                continue;
-            }
+         line = line.trim();
 
-            if (insideSection) {
+         if (line.isEmpty()) {
+             continue;
+         }
 
-                if (line.endsWith(":")
-                        && !line.equalsIgnoreCase(sectionName + ":")) {
-                    break;
-                }
+         String normalizedLine = line
+                 .replaceAll(":$", "")
+                 .trim();
 
-                if (!line.isEmpty()) {
-                    sectionContent.append(line).append(" ");
-                }
-            }
-        }
+         // Recognize the requested section heading
+         if (normalizedLine.equalsIgnoreCase(sectionName)) {
+             insideSection = true;
+             continue;
+         }
 
-        String result = sectionContent.toString().trim();
+         // Recognize PROFESSIONAL EXPERIENCE as Experience
+         if (sectionName.equalsIgnoreCase("Experience")
+                 && normalizedLine.equalsIgnoreCase("PROFESSIONAL EXPERIENCE")) {
+             insideSection = true;
+             continue;
+         }
 
-        return result.isEmpty() ? null : result;
-    }
+         if (insideSection) {
+
+             // Stop only at known resume section headings
+             if (isSectionHeading(normalizedLine)) {
+                 break;
+             }
+
+             sectionContent.append(line).append("\n");
+         }
+     }
+
+     String result = sectionContent.toString().trim();
+
+     return result.isEmpty() ? null : result;
+ }
+
+ // Identify actual resume section headings
+ private boolean isSectionHeading(String heading) {
+
+     List<String> headings = Arrays.asList(
+             "PROFESSIONAL SUMMARY",
+             "SUMMARY",
+             "CAREER OBJECTIVE",
+             "OBJECTIVE",
+             "PROFESSIONAL EXPERIENCE",
+             "WORK EXPERIENCE",
+             "EXPERIENCE",
+             "EDUCATION",
+             "PROJECTS",
+             "CERTIFICATIONS",
+             "DECLARATION",
+             "ACHIEVEMENTS",
+             "INTERNSHIPS",
+             "LANGUAGES",
+             "PERSONAL DETAILS",
+             "TECHNICAL SKILLS"
+     );
+
+     return headings.contains(heading.toUpperCase());
+ }
+
+
+
 }

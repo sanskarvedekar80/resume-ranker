@@ -1,3 +1,4 @@
+
 package com.resumeranker.entity;
 
 import jakarta.persistence.*;
@@ -21,11 +22,15 @@ public class Job {
     private String requiredSkills;
 
     @Column(columnDefinition = "LONGTEXT")
+    private String requiredTools;
+
+    @Column(columnDefinition = "LONGTEXT")
     private String requiredEducation;
 
     @Column(columnDefinition = "LONGTEXT")
     private String requiredExperience;
 
+    // Temporary: retained during migration
     @Column(columnDefinition = "LONGTEXT")
     private String requiredKeywords;
 
@@ -67,6 +72,14 @@ public class Job {
         this.requiredSkills = requiredSkills;
     }
 
+    public String getRequiredTools() {
+        return requiredTools;
+    }
+
+    public void setRequiredTools(String requiredTools) {
+        this.requiredTools = requiredTools;
+    }
+
     public String getRequiredEducation() {
         return requiredEducation;
     }
@@ -83,6 +96,7 @@ public class Job {
         this.requiredExperience = requiredExperience;
     }
 
+    // Temporary: retained during migration
     public String getRequiredKeywords() {
         return requiredKeywords;
     }

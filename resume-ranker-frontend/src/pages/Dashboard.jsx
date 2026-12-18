@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import StatCard from "../components/StatCard";
 import { apiFetch } from "../api";
 
+
 function Dashboard() {
   const [jobs, setJobs] = useState([]);
   const [candidates, setCandidates] = useState([]);

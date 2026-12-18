@@ -14,6 +14,15 @@ import Rankings from "./pages/Rankings";
 import Shortlisted from "./pages/Shortlisted";
 import Analytics from "./pages/Analytics";
 import Help from "./pages/Help";
+import Profile from "./pages/Profile";
+import CandidateLogin from "./pages/CandidateLogin";
+import CandidateLayout from "./pages/CandidateLayout";
+import CandidateDashboard from "./pages/CandidateDashboard";
+import CandidateRegister from "./pages/CandidateRegister";
+import CandidateResume from "./CandidateResume";
+import CandidateJobs from "./pages/CandidateJobs";
+import CandidateApplications from "./pages/CandidateApplications";
+import CandidateRecommendations from "./pages/CandidateRecommendations";
 
 import "./App.css";
 
@@ -53,40 +62,106 @@ function App() {
             path="/register"
             element={<Register />}
           />
-
-        {/* Protected Routes */}
-
         <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
+          path="/candidate-register"
+          element={<CandidateRegister />}
         />
+          <Route
+        path="/candidate-login"
+        element={<CandidateLogin />}
+      />
+      {/* Candidate Platform */}
+<Route
+  path="/candidate-dashboard"
+  element={
+    <ProtectedRoute>
+      <CandidateLayout />
+    </ProtectedRoute>
+  }
+>
+  <Route index element={<CandidateDashboard />} />
 
+<Route
+  path="jobs"
+  element={<CandidateJobs />}
+/>
 
-        {/* Candidates */}
+ <Route
+  path="applications"
+  element={<CandidateApplications />}
+/>
 
-        <Route
-          path="/candidates"
-          element={
-            <ProtectedRoute>
-              <Candidates />
-            </ProtectedRoute>
-          }
-        />
+ <Route
+  path="resume"
+  element={<CandidateResume />}
+/>
 
-    
+  <Route
+  path="recommendations"
+  element={<CandidateRecommendations />}
+/>
 
-        <Route
-          path="/candidates/:id"
-          element={
-            <ProtectedRoute>
-              <Candidates />
-            </ProtectedRoute>
-          }
-        />
+  <Route
+    path="notifications"
+    element={
+      <div className="candidate-placeholder">
+        <h1>Notifications</h1>
+        <p>Your notifications will appear here.</p>
+      </div>
+    }
+  />
+
+  <Route
+    path="profile"
+    element={
+      <div className="candidate-placeholder">
+        <h1>My Profile</h1>
+        <p>Manage your candidate profile here.</p>
+      </div>
+    }
+  />
+
+  <Route
+    path="help"
+    element={
+      <div className="candidate-placeholder">
+        <h1>Help & Support</h1>
+        <p>Candidate support information will appear here.</p>
+      </div>
+    }
+  />
+      </Route>
+
+      {/* Recruiter Protected Routes */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="/profile" element={<Profile />} />
+
+      {/* Candidates */}
+      <Route
+        path="/candidates"
+        element={
+          <ProtectedRoute>
+            <Candidates />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/candidates/:id"
+        element={
+          <ProtectedRoute>
+            <Candidates />
+          </ProtectedRoute>
+        }
+      />
         
             {/* Help */}
 

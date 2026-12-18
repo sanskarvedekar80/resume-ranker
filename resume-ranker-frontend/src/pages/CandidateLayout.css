@@ -1,0 +1,1031 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.candidate-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.candidate-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e8edf4;
+}
+
+.candidate-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 30px;
+  color: #172033;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.candidate-brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #6366f1;
+  color: white;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.candidate-menu-label {
+  padding: 0 10px;
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.candidate-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.candidate-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  border-radius: 9px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.candidate-nav-link:hover {
+  background: #f1f2ff;
+  color: #5558e8;
+}
+
+.candidate-nav-link.active {
+  background: #eeeeff;
+  color: #5558e8;
+  font-weight: 650;
+}
+
+.candidate-nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 19px;
+}
+
+.candidate-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+}
+
+.candidate-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 4px 17px;
+}
+
+.candidate-avatar,
+.candidate-topbar-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6366f1;
+  color: white;
+  font-weight: 700;
+}
+
+.candidate-user-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.candidate-user-info strong {
+  overflow: hidden;
+  color: #263247;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.candidate-user-info span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.candidate-logout {
+  width: 100%;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.candidate-logout:hover {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.candidate-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.candidate-topbar {
+  min-height: 90px;
+  padding: 18px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.candidate-topbar-label {
+  color: #929bb0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.candidate-topbar h2 {
+  margin: 5px 0 0;
+  color: #172033;
+  font-size: 21px;
+}
+
+.candidate-content {
+  padding: 32px;
+}
+
+.candidate-dashboard-heading h1 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 27px;
+}
+
+.candidate-dashboard-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.candidate-welcome-card {
+  margin-top: 25px;
+  padding: 28px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #6366f1, #818cf8);
+  color: #ffffff;
+}
+
+.candidate-welcome-card h2 {
+  margin: 0 0 9px;
+  font-size: 22px;
+}
+
+.candidate-welcome-card p {
+  max-width: 550px;
+  margin: 0;
+  color: #eef0ff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.candidate-section-title {
+  margin: 30px 0 15px;
+  color: #263247;
+  font-size: 17px;
+}
+
+.candidate-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.candidate-quick-card {
+  padding: 21px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.candidate-quick-card span {
+  color: #6366f1;
+  font-size: 22px;
+}
+
+.candidate-quick-card h3 {
+  margin: 13px 0 7px;
+  color: #263247;
+  font-size: 15px;
+}
+
+.candidate-quick-card p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.candidate-placeholder {
+  padding: 30px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.candidate-placeholder h1 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.candidate-placeholder p {
+  color: #718096;
+}
+
+@media (max-width: 900px) {
+  .candidate-sidebar {
+    width: 220px;
+  }
+
+  .candidate-content {
+    padding: 24px;
+  }
+
+  .candidate-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .candidate-layout {
+    flex-direction: column;
+  }
+
+  .candidate-sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .candidate-brand {
+    padding-bottom: 15px;
+  }
+
+  .candidate-menu-label,
+  .candidate-sidebar-bottom {
+    display: none;
+  }
+
+  .candidate-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .candidate-nav-link {
+    flex-shrink: 0;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .candidate-nav-icon {
+    display: none;
+  }
+
+  .candidate-topbar {
+    min-height: 72px;
+    padding: 14px 18px;
+  }
+
+  .candidate-topbar h2 {
+    font-size: 17px;
+  }
+
+  .candidate-content {
+    padding: 19px;
+  }
+
+  .candidate-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-welcome-card {
+    padding: 22px;
+  }
+}
+
+/* =================================
+   Candidate Dashboard Improvements
+================================= */
+
+.candidate-dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.candidate-dashboard-heading h1 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.candidate-dashboard-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Welcome Banner */
+
+.candidate-welcome-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 215px;
+  padding: 32px;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #5558e8, #818cf8);
+  color: white;
+}
+
+.candidate-welcome-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.candidate-welcome-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #e0e7ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.candidate-welcome-card h2 {
+  margin: 0 0 10px;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.candidate-welcome-card p {
+  max-width: 530px;
+  margin: 0;
+  color: #eef0ff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.candidate-explore-btn {
+  margin-top: 22px;
+  padding: 11px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #5558e8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.candidate-explore-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(25, 25, 70, 0.18);
+}
+
+.candidate-welcome-decoration {
+  position: absolute;
+  right: 55px;
+  top: 5px;
+  color: rgba(255, 255, 255, 0.13);
+  font-size: 170px;
+  line-height: 1;
+}
+
+/* Statistics */
+
+.candidate-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 17px;
+}
+
+.candidate-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: 0.2s ease;
+}
+
+.candidate-stat-card:hover {
+  border-color: #c7c9ff;
+  transform: translateY(-2px);
+}
+
+.candidate-stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #eeeeff;
+  color: #6366f1;
+  font-size: 22px;
+}
+
+.candidate-stat-card p {
+  margin: 0 0 7px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.candidate-stat-card h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+/* Section headings */
+
+.candidate-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.candidate-section-heading p {
+  margin: -7px 0 15px;
+  color: #718096;
+  font-size: 13px;
+}
+
+/* Quick Access Cards */
+
+.candidate-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.candidate-quick-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.candidate-quick-card:hover {
+  border-color: #a5a7fa;
+  box-shadow: 0 7px 20px rgba(50, 50, 100, 0.07);
+  transform: translateY(-3px);
+}
+
+.candidate-quick-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #eeeeff;
+  color: #6366f1;
+  font-size: 23px;
+}
+
+.candidate-quick-card h3 {
+  margin: 15px 0 8px;
+  color: #263247;
+  font-size: 15px;
+}
+
+.candidate-quick-card p {
+  min-height: 58px;
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.candidate-quick-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #5558e8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Resume history list (CandidateResume) */
+
+.resume-history__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-history__list > li {
+  min-width: 0;
+}
+
+.resume-history__status {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.resume-card {
+  height: 100%;
+  cursor: default;
+}
+
+.resume-card__title {
+  overflow-wrap: anywhere;
+}
+
+.resume-card__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin: 0;
+}
+
+.resume-card__meta dt {
+  color: #718096;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.resume-card__meta dd {
+  margin: 2px 0 0;
+  color: #263247;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resume-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.resume-card__actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.resume-card__delete {
+  color: #dc2626;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .candidate-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .candidate-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .candidate-welcome-card {
+    min-height: 200px;
+    padding: 23px;
+  }
+
+  .candidate-welcome-card h2 {
+    font-size: 21px;
+  }
+
+  .candidate-welcome-decoration {
+    right: 10px;
+    font-size: 110px;
+  }
+
+  .candidate-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .candidate-stat-card {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .candidate-stat-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .candidate-stat-card h3 {
+    font-size: 19px;
+  }
+
+  .candidate-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-quick-card p {
+    min-height: auto;
+  }
+}
+
+/* Extracted Resume Details */
+.parsed-resume-card {
+  margin-top: 25px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.parsed-resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.parsed-resume-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #1f2937;
+}
+
+.parsed-resume-close {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+}
+
+.parsed-resume-close:hover {
+  background: #e5e7eb;
+}
+
+.parsed-resume-section {
+  margin-bottom: 22px;
+}
+
+.parsed-resume-section h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #374151;
+}
+
+.parsed-resume-section p {
+  margin: 8px 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.parsed-resume-section strong {
+  color: #111827;
+}
+
+.parsed-resume-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.parsed-resume-tag {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.parsed-resume-empty {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+
+/* Resume History */
+.resume-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.resume-history-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resume-history-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.resume-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.resume-file-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.resume-file-info h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+}
+
+.resume-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.resume-card-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 16px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.resume-card-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resume-card-details span {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.resume-card-details strong {
+  color: #374151;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.resume-upload-date {
+  grid-column: 1 / -1;
+}
+
+.resume-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.resume-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.preview-btn {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.download-btn {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.extracted-btn {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.resume-btn:hover {
+  filter: brightness(0.96);
+}
+
+/* Resume Upload Card */
+.resume-upload-card {
+  background: #ffffff;
+  padding: 26px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  margin-bottom: 28px;
+}
+
+.resume-upload-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.resume-upload-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.resume-upload-heading h2 {
+  margin: 0 0 6px;
+  color: #1f2937;
+  font-size: 20px;
+}
+
+.resume-upload-heading p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.resume-upload-area {
+  padding: 28px 20px;
+  text-align: center;
+  border: 2px dashed #c7d2fe;
+  border-radius: 12px;
+  background: #f8faff;
+}
+
+.upload-cloud-icon {
+  font-size: 35px;
+}
+
+.resume-upload-area h3 {
+  color: #374151;
+  margin: 10px 0 6px;
+}
+
+.resume-upload-area p {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.resume-upload-area input {
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.selected-resume-name {
+  color: #4338ca !important;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resume-upload-button {
+  margin-top: 18px;
+  padding: 11px 22px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resume-upload-button:hover {
+  background: #4338ca;
+}
+
+.resume-upload-button:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+.resume-success-message {
+  color: #15803d;
+  margin-top: 12px;
+}
+
+.resume-error-message {
+  color: #dc2626;
+  margin-top: 12px;
+}
+/* Style Choose File button */
+.resume-upload-area input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  margin: 18px auto 0;
+  padding: 10px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #4b5563;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.resume-upload-area input[type="file"]::file-selector-button {
+  padding: 9px 16px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.resume-upload-area input[type="file"]::file-selector-button:hover {
+  background: #4338ca;
+}

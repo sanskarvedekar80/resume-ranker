@@ -1,18 +1,22 @@
+
 package com.resumeranker.service;
 
 import com.resumeranker.entity.Job;
 import com.resumeranker.entity.MatchResult;
 import com.resumeranker.entity.Resume;
 import com.resumeranker.entity.ResumeProfile;
-import com.resumeranker.repository.JobRepository;
-import com.resumeranker.repository.ResumeProfileRepository;
-import com.resumeranker.repository.ResumeRepository;
-import org.springframework.stereotype.Service;
 import com.resumeranker.entity.SkillGapResult;
 import com.resumeranker.entity.RecommendationResult;
 
-import java.util.Arrays;
-import java.util.HashSet;
+import com.resumeranker.repository.JobRepository;
+import com.resumeranker.repository.ResumeProfileRepository;
+import com.resumeranker.repository.ResumeRepository;
+
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -22,25 +26,34 @@ public class MatchingService {
     private final ResumeRepository resumeRepository;
     private final ResumeProfileRepository resumeProfileRepository;
 
-    public MatchingService(JobRepository jobRepository,
-                           ResumeRepository resumeRepository,
-                           ResumeProfileRepository resumeProfileRepository) {
+    public MatchingService(
+            JobRepository jobRepository,
+            ResumeRepository resumeRepository,
+            ResumeProfileRepository resumeProfileRepository) {
 
         this.jobRepository = jobRepository;
         this.resumeRepository = resumeRepository;
         this.resumeProfileRepository = resumeProfileRepository;
     }
 
+    // ==========================================
+    // MAIN MATCHING CALCULATION
+    // ==========================================
+
     public MatchResult calculateMatch(Long jobId, Long resumeId) {
 
         Job job = jobRepository.findById(jobId)
-                .orElseThrow(() -> new RuntimeException("Job not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Job not found"));
 
         Resume resume = resumeRepository.findById(resumeId)
-                .orElseThrow(() -> new RuntimeException("Resume not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Resume not found"));
 
-        ResumeProfile profile = resumeProfileRepository.findByResumeId(resumeId)
-                .orElseThrow(() -> new RuntimeException("Resume profile not found"));
+        ResumeProfile profile = resumeProfileRepository
+                .findByResumeId(resumeId)
+                .orElseThrow(() ->
+                        new RuntimeException("Resume profile not found"));
 
         MatchResult result = new MatchResult();
 
@@ -48,183 +61,193 @@ public class MatchingService {
         result.setResumeId(resumeId);
         result.setCandidateName(profile.getName());
 
-        double skillScore = calculateSkillScore(
+        // Calculate individual scores
+        double skillScore = calculateListScore(
                 profile.getSkills(),
                 job.getRequiredSkills()
         );
 
-        result.setSkillScore(skillScore);
-        
+        double toolScore = calculateListScore(
+                profile.getTools(),
+                job.getRequiredTools()
+        );
+
         double educationScore = calculateEducationScore(
                 profile.getEducation(),
                 job.getRequiredEducation()
         );
-        
+
         double experienceScore = calculateExperienceScore(
                 profile.getExperience(),
                 job.getRequiredExperience()
         );
 
-        result.setExperienceScore(experienceScore);
-        
-        double keywordScore = calculateKeywordScore(
-                profile.getKeywords(),
-                job.getRequiredKeywords()
-        );
-        result.setKeywordScore(keywordScore);
-
-        double overallScore =
-                (skillScore * 0.50) +
-                (educationScore * 0.15) +
-                (experienceScore * 0.20) +
-                (keywordScore * 0.15);
-
-        result.setOverallScore(overallScore);
-
+        result.setSkillScore(skillScore);
+        result.setToolScore(toolScore);
         result.setEducationScore(educationScore);
+        result.setExperienceScore(experienceScore);
+
+        // Default weights
+        double skillWeight = 0.60;
+        double toolWeight = 0.20;
+        double educationWeight = 0.10;
+        double experienceWeight = 0.10;
+
+        // Redistribute weights when a criterion is not specified
+        double activeWeight = 0;
+
+        if (hasValue(job.getRequiredSkills())) {
+            activeWeight += skillWeight;
+        } else {
+            skillWeight = 0;
+        }
+
+        if (hasValue(job.getRequiredTools())) {
+            activeWeight += toolWeight;
+        } else {
+            toolWeight = 0;
+        }
+
+        if (hasValue(job.getRequiredEducation())) {
+            activeWeight += educationWeight;
+        } else {
+            educationWeight = 0;
+        }
+
+        if (hasValue(job.getRequiredExperience())) {
+            activeWeight += experienceWeight;
+        } else {
+            experienceWeight = 0;
+        }
+
+        // Calculate final weighted score
+        double overallScore = 0;
+
+        if (activeWeight > 0) {
+
+            overallScore =
+                    (skillScore * skillWeight
+                    + toolScore * toolWeight
+                    + educationScore * educationWeight
+                    + experienceScore * experienceWeight)
+                    / activeWeight;
+        }
+
+        result.setOverallScore(roundScore(overallScore));
 
         return result;
     }
 
-    private double calculateSkillScore(String resumeSkills,
-                                       String requiredSkills) {
+    // ==========================================
+    // SKILLS AND TOOLS MATCHING
+    // ==========================================
 
-        if (resumeSkills == null || requiredSkills == null) {
+    private double calculateListScore(
+            String resumeValues,
+            String requiredValues) {
+
+        if (!hasValue(requiredValues)) {
             return 0;
         }
 
-        Set<String> resumeSkillSet = normalizeAndSplit(resumeSkills);
-        Set<String> requiredSkillSet = normalizeAndSplit(requiredSkills);
+        Set<String> resumeSet =
+                normalizeAndSplit(resumeValues);
 
-        if (requiredSkillSet.isEmpty()) {
+        Set<String> requiredSet =
+                normalizeAndSplit(requiredValues);
+
+        if (requiredSet.isEmpty()) {
             return 0;
         }
 
-        int matchedSkills = 0;
+        int matched = 0;
 
-        for (String requiredSkill : requiredSkillSet) {
+        for (String required : requiredSet) {
 
-            if (resumeSkillSet.contains(requiredSkill)) {
-                matchedSkills++;
+            if (resumeSet.contains(required)) {
+                matched++;
             }
         }
 
-        return (matchedSkills * 100.0) / requiredSkillSet.size();
+        return (matched * 100.0) / requiredSet.size();
     }
-    
-    private double calculateEducationScore(String resumeEducation,
+
+    // ==========================================
+    // EDUCATION MATCHING
+    // ==========================================
+
+    private double calculateEducationScore(
+            String resumeEducation,
             String requiredEducation) {
-		
-		if (resumeEducation == null || requiredEducation == null) {
-		return 0;
-		}
-		
-		if (resumeEducation.isBlank() || requiredEducation.isBlank()) {
-		return 0;
-		}
-		
-		String resumeEducationNormalized =
-		resumeEducation.trim().toLowerCase();
-		
-		String requiredEducationNormalized =
-		requiredEducation.trim().toLowerCase();
-		
-		if (resumeEducationNormalized.contains(requiredEducationNormalized)
-		|| requiredEducationNormalized.contains(resumeEducationNormalized)) {
-		return 100;
-		}
-		
-		return 0;
-		}
-    private double calculateExperienceScore(String resumeExperience,
-		            String requiredExperience) {
-		
-		if (resumeExperience == null || requiredExperience == null) {
-		return 0;
-		}
-		
-		
-		
-		double resumeYears = extractYears(resumeExperience);
-		double requiredYears = extractYears(requiredExperience);
-		
-		if (requiredYears <= 0) {
-		return 0;
-		}
-		
-		if (resumeYears >= requiredYears) {
-		return 100;
-		}
-		
-		return (resumeYears / requiredYears) * 100;
-		}
-    
-			    private double calculateKeywordScore(String resumeKeywords,
-			            String requiredKeywords) {
-			
-			if (resumeKeywords == null || requiredKeywords == null) {
-			return 0;
-			}
-			
-			Set<String> resumeKeywordSet = normalizeAndSplit(resumeKeywords);
-			Set<String> requiredKeywordSet = normalizeAndSplit(requiredKeywords);
-			
-			if (requiredKeywordSet.isEmpty()) {
-			return 0;
-			}
-			
-			int matchedKeywords = 0;
-			
-			for (String requiredKeyword : requiredKeywordSet) {
-			if (resumeKeywordSet.contains(requiredKeyword)) {
-			matchedKeywords++;
-			}
-			}
-			
-			return (matchedKeywords * 100.0) / requiredKeywordSet.size();
-			}
-			    
 
-    private Set<String> normalizeAndSplit(String text) {
-
-        Set<String> result = new HashSet<>();
-
-        Arrays.stream(text.split(","))
-                .map(String::trim)
-                .map(String::toLowerCase)
-                .filter(skill -> !skill.isEmpty())
-                .forEach(result::add);
-
-        return result;
-    }
-    
-    private double extractYears(String text) {
-
-        if (text == null || text.isBlank()) {
+        if (!hasValue(resumeEducation)
+                || !hasValue(requiredEducation)) {
             return 0;
         }
 
-        java.util.regex.Pattern pattern =
-                java.util.regex.Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*(?:years?|yrs?)");
+        return MatchingUtils.educationMatches(
+                requiredEducation,
+                resumeEducation
+        ) ? 100 : 0;
+    }
 
-        java.util.regex.Matcher matcher =
-                pattern.matcher(text.toLowerCase());
+    // ==========================================
+    // EXPERIENCE MATCHING
+    // ==========================================
 
-        if (matcher.find()) {
-            return Double.parseDouble(matcher.group(1));
+    private double calculateExperienceScore(
+            String resumeExperience,
+            String requiredExperience) {
+
+        if (!hasValue(resumeExperience)
+                || !hasValue(requiredExperience)) {
+            return 0;
         }
 
-        return 0;
+        Double resumeYears =
+                MatchingUtils.extractExperienceYears(
+                        resumeExperience
+                );
+
+        Double requiredYears =
+                MatchingUtils.extractExperienceYears(
+                        requiredExperience
+                );
+
+        if (resumeYears == null || requiredYears == null) {
+            return 0;
+        }
+
+        // Fresher requirement
+        if (requiredYears == 0) {
+            return resumeYears == 0 ? 100 : 0;
+        }
+
+        // Candidate meets or exceeds required experience
+        if (resumeYears >= requiredYears) {
+            return 100;
+        }
+
+        // Partial score when candidate has less experience
+        return (resumeYears / requiredYears) * 100;
     }
-    
-    public SkillGapResult calculateSkillGap(Long jobId, Long resumeId) {
+
+    // ==========================================
+    // SKILL GAP ANALYSIS
+    // ==========================================
+
+    public SkillGapResult calculateSkillGap(
+            Long jobId,
+            Long resumeId) {
 
         Job job = jobRepository.findById(jobId)
-                .orElseThrow(() -> new RuntimeException("Job not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Job not found"));
 
         ResumeProfile profile = resumeProfileRepository
                 .findByResumeId(resumeId)
-                .orElseThrow(() -> new RuntimeException("Resume profile not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Resume profile not found"));
 
         Set<String> resumeSkills =
                 normalizeAndSplit(profile.getSkills());
@@ -232,8 +255,8 @@ public class MatchingService {
         Set<String> requiredSkills =
                 normalizeAndSplit(job.getRequiredSkills());
 
-        java.util.List<String> matchedSkills = new java.util.ArrayList<>();
-        java.util.List<String> missingSkills = new java.util.ArrayList<>();
+        List<String> matchedSkills = new ArrayList<>();
+        List<String> missingSkills = new ArrayList<>();
 
         for (String requiredSkill : requiredSkills) {
 
@@ -249,39 +272,97 @@ public class MatchingService {
         result.setJobId(jobId);
         result.setResumeId(resumeId);
         result.setCandidateName(profile.getName());
+
         result.setMatchedSkills(matchedSkills);
         result.setMissingSkills(missingSkills);
 
         return result;
     }
-    
-    public RecommendationResult getRecommendation(Long jobId, Long resumeId) {
 
-        MatchResult matchResult = calculateMatch(jobId, resumeId);
+    // ==========================================
+    // CANDIDATE RECOMMENDATION
+    // ==========================================
+
+    public RecommendationResult getRecommendation(
+            Long jobId,
+            Long resumeId) {
+
+        MatchResult matchResult =
+                calculateMatch(jobId, resumeId);
 
         SkillGapResult skillGap =
                 calculateSkillGap(jobId, resumeId);
 
-        RecommendationResult result = new RecommendationResult();
+        RecommendationResult result =
+                new RecommendationResult();
 
         result.setJobId(jobId);
         result.setResumeId(resumeId);
-        result.setCandidateName(matchResult.getCandidateName());
-        result.setOverallScore(matchResult.getOverallScore());
-        result.setMissingSkills(skillGap.getMissingSkills());
+
+        result.setCandidateName(
+                matchResult.getCandidateName()
+        );
+
+        result.setOverallScore(
+                matchResult.getOverallScore()
+        );
+
+        result.setMissingSkills(
+                skillGap.getMissingSkills()
+        );
 
         double score = matchResult.getOverallScore();
 
         if (score >= 80) {
             result.setRecommendation("Highly Recommended");
+
         } else if (score >= 60) {
             result.setRecommendation("Recommended");
+
         } else if (score >= 40) {
             result.setRecommendation("Consider");
+
         } else {
             result.setRecommendation("Not Recommended");
         }
 
         return result;
+    }
+
+    // ==========================================
+    // COMMON HELPER METHODS
+    // ==========================================
+
+    private Set<String> normalizeAndSplit(String text) {
+
+        Set<String> result = new LinkedHashSet<>();
+
+        if (!hasValue(text)) {
+            return result;
+        }
+
+        String[] values = text.split(",");
+
+        for (String value : values) {
+
+            String normalized =
+                    MatchingUtils.normalizeSkillOrTool(value);
+
+            if (!normalized.isBlank()) {
+                result.add(normalized);
+            }
+        }
+
+        return result;
+    }
+
+    private boolean hasValue(String value) {
+
+        return value != null && !value.isBlank();
+    }
+
+    private double roundScore(double score) {
+
+        return Math.round(score * 100.0) / 100.0;
     }
 }
